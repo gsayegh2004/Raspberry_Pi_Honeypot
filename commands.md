@@ -13,6 +13,7 @@
 | `ssh -o PubkeyAuthentication=no honeypi4@192.168.1.188` | Mac | `-o` sets an option, here turning key login off for one attempt | Prove password login is blocked |
 | `passwd` | Pi | Changes the user's password | Replace a password that was exposed |
 | `exit` | Both | Closes the SSH session | Return to my own machine |
+| `sudo shutdown now` | Pi | Safely shuts down system, stops services, saves pending data to disk, then halts, `now` skips default minute wait | Avoid corrupting SD card when unplugging Pi |
 
 # Git Commands
 
