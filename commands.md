@@ -1,0 +1,26 @@
+# Command Log
+
+| Command | Where | What it does | Why I used it |
+|---|---|---|---|
+| `ssh honeypi4@192.168.1.188` | Mac | Connects to the Pi over SSH (`user@address`) | Control the Pi from my laptop |
+| `sudo apt update && sudo apt full-upgrade -y` | Pi | Refreshes the software list, then installs all updates (`-y` auto-answers yes). `&&` runs the second command only if the first succeeds | Start from a fully patched system |
+| `ssh-keygen -t ed25519` | Mac | Generates a key pair; `-t` picks the key type, ed25519 is modern and secure | Set up key-based login |
+| `ssh-copy-id honeypi4@192.168.1.188` | Mac | Copies my public key to the Pi's `authorized_keys` | So the Pi recognizes my key |
+| `sudo nano /etc/ssh/sshd_config.d/00-hardening.conf` | Pi | Opens the nano editor as admin to create an SSH server config. Added `PasswordAuthentication no` and `PermitRootLogin no` | Block password and root logins over SSH |
+| `sudo sshd -t` | Pi | Checks the SSH config for errors without applying it, if nothing comes back then no errors | Avoid breaking SSH with a typo |
+| `sudo sshd -T \| grep -i passwordauthentication` | Pi | `-T` prints the active settings, `\|` (pipe) sends them to `grep`, which searches, ignoring case (`-i`) | Confirm passwords are really off |
+| `sudo systemctl restart ssh` | Pi | Restarts the SSH service so the new settings take effect | Apply the config |
+| `ssh -o PubkeyAuthentication=no honeypi4@192.168.1.188` | Mac | `-o` sets an option, here turning key login off for one attempt | Prove password login is blocked |
+| `passwd` | Pi | Changes the user's password | Replace a password that was exposed |
+| `exit` | Both | Closes the SSH session | Return to my own machine |
+
+# Git Commands
+
+| Command | Where | What it does | Why I used it |
+|---|---|---|---|
+| `git clone https://github.com/gsayegh2004/Raspberry_Pi_Honeypot.git` | Mac | Downloads a copy of my GitHub repo to my computer | Work on the project locally |
+| `cd Raspberry_Pi_Honeypot` | Mac | Changes into the repo folder | Git commands only work inside the repo |
+| `git add README.md commands.md` | Mac | Stages the files, marking them for the next commit | Choose which changes to save |
+| `git commit -m "message"` | Mac | Saves a snapshot of the staged changes with a message | Create a record of what changed |
+| `git push` | Mac | Uploads my commits to GitHub | Back up the work and publish it |
+| `git status` | Mac | Shows which files are changed or staged | Check where I am before committing |
