@@ -23,7 +23,21 @@ To make sure it worked, I tested in a new terminal window and kept my original w
 
 I also changed my account password with `passwd`.
 
-### 4. Firewall (in progress)
+### 4. Firewall
+I installed ufw (Uncomplicated Firewall) and set the baseline to block all
+incoming connections unless I write a rule that allows them. I let the Pi make
+outgoing connections freely so updates and downloads still work. I then allowed
+incoming SSH (port 22, TCP) only from devices on my home network.
+
+I chose default deny because if I forget about a service or install something
+new, incoming connections to it are blocked until I explicitly allow them, so a
+mistake fails safely. This follows the principle of least privilege, where
+something only has access to what it needs to do its job. For example, my
+firewall only allows port 22, and only from my home network.
+
+I allowed SSH before enabling the firewall so I wouldn't lock myself out, then
+tested from a second terminal window. I also ran `sudo ss -tlnp` to check which
+services were listening, and only SSH was.
 
 ## What I learned
 - How to set up a Raspberry Pi
@@ -31,6 +45,8 @@ I also changed my account password with `passwd`.
 - The difference between a public and a private key
 - The difference between a password and a passphrase
 - Why you should test a security change before closing your working session
+- How to set up a firewall with a default-deny policy
+- Least privilege where something has access only to what it needs to do its job
 
 ## Command log
 See `commands.md`.

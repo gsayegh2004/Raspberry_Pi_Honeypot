@@ -14,7 +14,13 @@
 | `passwd` | Pi | Changes the user's password | Replace a password that was exposed |
 | `exit` | Both | Closes the SSH session | Return to my own machine |
 | `sudo shutdown now` | Pi | Safely shuts down system, stops services, saves pending data to disk, then halts, `now` skips default minute wait | Avoid corrupting SD card when unplugging Pi |
-
+| `sudo apt install ufw -y` | Pi | Installs `ufw` (Uncomplicated Firewall) | Raspberry Pi OS Lite doesn’t come with a firewall set up |
+| `sudo ufw default deny incoming` | Pi | Blocks all incoming connections unless a rule allows them | Ensures forgotten services will be blocked |
+| `sudo ufw default allow outgoing` | Pi | Lets the Pi make outgoing connections freely | Allows me to still install updates |
+| `sudo ufw allow from 192.168.1.0/24 to any port 22 proto tcp` | Pi | Allows incoming SSH (port 22, TCP) only from devices on my home network | Allows me to keep my SSH access |
+| `sudo ufw enable` | Pi | Turns the firewall on | A firewall is useless if it’s not on |
+| `sudo ufw status verbose` | Pi | Shows whether it’s active, the defaults, and the rules | Allows me to check my work |
+| `sudo ss -tlnp` | Pi | Lists listening TCP ports and the programs that own them (`-t` TCP, `-l` listening, `-n` numeric, `-p` process) | Check what’s exposed; only SSH was listening |
 # Git Commands
 
 | Command | Where | What it does | Why I used it |
